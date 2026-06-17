@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>选择推广商品</title>
+    <link rel="stylesheet" href="./styles.css?v=20260616-toast" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <aside class="step-nav" aria-label="投放步骤">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <strong>京准通</strong>
+          <span>快车</span>
+        </div>
+        <ol>
+          <li class="active"><span>1</span>营销目标</li>
+          <li><span>2</span>投放设置</li>
+        </ol>
+      </aside>
+
+      <section class="campaign-form" aria-label="推广设置">
+        <nav class="top-nav" aria-label="主导航">
+          <a href="#">首页</a>
+          <a class="active" href="#">推广</a>
+          <a href="#">报表</a>
+          <a href="#">工具</a>
+        </nav>
+        <div class="form-grid">
+          <section>
+            <h2>营销目标</h2>
+            <button class="choice-card active" type="button">
+              <strong>商品</strong>
+              <span>推广店铺下开通商品销量</span>
+            </button>
+          </section>
+          <section>
+            <h2>营销场景</h2>
+            <button class="choice-card active" type="button">
+              <strong>常规投放</strong>
+              <span>满足日常营销诉求</span>
+            </button>
+          </section>
+          <section>
+            <h2>定向类型</h2>
+            <button class="choice-card active" type="button">
+              <strong>全站智能投放</strong>
+              <span>自动寻找高潜人群</span>
+            </button>
+          </section>
+        </div>
+        <button class="next-button" type="button">下一步</button>
+      </section>
+    </main>
+
+    <div class="scrim" aria-hidden="true"></div>
+
+    <section class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <header class="modal-header">
+        <div class="title-row">
+          <h1 id="modal-title">选择推广商品</h1>
+          <span class="intro-pill">产品介绍</span>
+        </div>
+        <button class="close-button" type="button" aria-label="关闭">×</button>
+      </header>
+
+      <div class="modal-body">
+        <section class="product-pane" aria-label="商品列表">
+          <div class="tabs-search">
+            <button class="tab active" type="button">精选商品</button>
+            <button class="help-link" type="button">SPU ID是什么?</button>
+            <label class="search-box">
+              <input id="spu-search" type="search" placeholder="您可输入20以内SPU ID用“,”隔开" />
+              <span aria-hidden="true">⌕</span>
+            </label>
+          </div>
+
+          <div class="product-table" role="table" aria-label="可选商品">
+            <div class="table-head" role="row">
+              <span></span>
+              <span class="product-title">商品列表</span>
+              <span>上架时间</span>
+              <span class="sales-heading">
+                销量
+                <span class="tooltip" tabindex="0" title="近十四天销量" data-tip="近十四天销量">?</span>
+              </span>
+            </div>
+            <div id="product-list" class="table-body"></div>
+          </div>
+        </section>
+
+        <aside class="selected-pane" aria-label="已添加商品">
+          <div class="selected-title">
+            <strong>已添加 <span id="selected-count">0</span> /20</strong>
+            <button id="clear-selected" class="clear-selected" type="button" hidden>清空</button>
+          </div>
+          <div id="selected-list" class="selected-list">
+            <p>暂无已选商品</p>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="modal-footer">
+        <button id="product-confirm" class="primary-button" type="button">确认</button>
+        <button class="secondary-button" type="button">取消</button>
+      </footer>
+    </section>
+
+    <div id="product-toast" class="product-toast" role="alert" aria-live="assertive" hidden>
+      <span class="toast-error-icon" aria-hidden="true">×</span>
+      <strong>请添加商品</strong>
+      <button id="toast-close" class="toast-close" type="button" aria-label="关闭">×</button>
+    </div>
+
+    <section id="creative-drawer" class="creative-drawer" aria-labelledby="creative-title" aria-modal="true" role="dialog" hidden>
+      <header class="creative-header">
+        <h2 id="creative-title">编辑商品</h2>
+        <button id="creative-close" class="creative-close" type="button" aria-label="关闭">×</button>
+      </header>
+
+      <div class="creative-body">
+        <p class="creative-warning">
+          <span>i</span>
+          自定义创意仅对站内生效，站外投放广告为智能合图，暂不支持手动修改
+        </p>
+
+        <div class="creative-form-row">
+          <label>商品SKU</label>
+          <strong id="creative-sku-id">100193096254</strong>
+        </div>
+
+        <div class="creative-form-row">
+          <label>商品标题 <span class="help-dot">?</span></label>
+          <div>
+            <input id="creative-product-title" class="creative-title-input" type="text" value="西门子（SIEMENS）冰立方500L十字门冰箱【价保618】大容量超薄微平嵌" readonly />
+            <p>默认标题将在广告播放时按规则展示</p>
+          </div>
+        </div>
+
+        <div class="creative-form-row">
+          <label>商品图片</label>
+          <div class="creative-upload-row">
+            <button type="button">上传图片</button>
+            <button type="button">物料库</button>
+            <span>宽高均≥350px、≤1500px，图片大小≤3M</span>
+          </div>
+        </div>
+
+        <div class="creative-form-row creative-preview-row">
+          <label>商品预览</label>
+          <div>
+            <article class="creative-preview-card">
+              <div class="creative-poster">
+                <div class="poster-brand">618周年庆 | SIEMENS</div>
+                <div class="poster-title">冰立方500L十字门冰箱</div>
+                <div class="poster-tags">
+                  <span>超薄微平嵌</span>
+                  <span>三档变温保鲜</span>
+                  <span>抑菌清新</span>
+                </div>
+                <div class="poster-product">
+                  <span></span>
+                  <strong>SIEMENS</strong>
+                </div>
+                <div class="poster-sale">618全程价保<br />放心冲!!</div>
+                <div class="poster-price">
+                  <small>活动到手价不高于: ￥</small>
+                  <b>3655</b>
+                </div>
+                <div class="poster-badge">国家补贴至高1500元</div>
+              </div>
+              <p id="creative-preview-title">
+                西门子（SIEMENS）冰立方500L十字门冰箱【价保618】大容量超薄微平嵌 抑菌清新 一级能效 KC88CE163C 国家补贴
+              </p>
+            </article>
+            <button class="restore-link" type="button">恢复默认设置 <span class="help-dot">?</span></button>
+          </div>
+        </div>
+
+        <div class="creative-form-row">
+          <label>添加资质 <span class="help-dot">?</span></label>
+          <button class="text-link" type="button">点击此处添加</button>
+        </div>
+
+        <div class="creative-form-row">
+          <label>预审结果</label>
+          <span class="review-text">暂无中高风险点，建议关注需自查问题 <a href="#">点击查看具体内容</a></span>
+        </div>
+      </div>
+
+      <div class="assistant-badge" aria-hidden="true">
+        <span>通</span>
+        <strong>京小通</strong>
+      </div>
+
+      <footer class="creative-footer">
+        <button id="creative-confirm" class="primary-button" type="button">确认</button>
+      </footer>
+    </section>
+
+    <script src="./script.js?v=20260616-toast"></script>
+  </body>
+</html>
